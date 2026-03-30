@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics – ShePlan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app-layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-brand">
+        <div class="brand-icon"><i class="fas fa-spa"></i></div>
+        <div><h2>ShePlan</h2><p>Productivity &amp; Wellness</p></div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+      <a href="dashboard.html" class="nav-link"><i class="fas fa-chart-pie"></i> Dashboard</a>
+      <a href="tasks.html"     class="nav-link"><i class="fas fa-tasks"></i> Tasks</a>
+      <a href="analytics.html" class="nav-link active"><i class="fas fa-chart-bar"></i> Analytics</a>
+      <a href="profile.html"   class="nav-link"><i class="fas fa-user"></i> Profile</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="#" class="nav-link logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+        <div class="topbar-left">
+          <h3 id="pageTitle">Analytics</h3>
+          <p id="pageSubtitle">Track your productivity trends</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="welcome-text">Welcome, <span id="welcomeName"></span></span>
+        <button class="dark-toggle" id="darkToggle"><i class="fas fa-moon"></i> Dark</button>
+      </div>
+    </header>
+
+    <main class="page-content fade-in">
+      <p class="page-title">Analytics</p>
+      <p class="page-subtitle">Insights into your productivity patterns</p>
+
+      <!-- Score Card -->
+      <div class="card progress-section" style="margin-bottom:24px;">
+        <div class="progress-label">
+          <span><i class="fas fa-trophy" style="color:var(--warning);"></i> Overall Productivity Score</span>
+          <span id="scoreLabel">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="scoreFill" style="width:0%"></div></div>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="stats-grid" style="margin-bottom:28px;">
+        <div class="stat-card">
+          <div class="stat-icon purple"><i class="fas fa-list-check"></i></div>
+          <div class="stat-info"><h4 id="aTotal">0</h4><p>Total Tasks</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+          <div class="stat-info"><h4 id="aDone">0</h4><p>Completed</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon pink"><i class="fas fa-clock"></i></div>
+          <div class="stat-info"><h4 id="aPending">0</h4><p>Pending</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange"><i class="fas fa-fire"></i></div>
+          <div class="stat-info"><h4 id="aScore">0%</h4><p>Score</p></div>
+        </div>
+      </div>
+
+      <!-- Charts Grid -->
+      <div class="analytics-grid">
+        <div class="chart-card">
+          <h3><i class="fas fa-chart-bar" style="color:var(--primary);margin-right:8px;"></i>Weekly Completions</h3>
+          <div class="chart-wrapper"><canvas id="barChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3><i class="fas fa-chart-pie" style="color:var(--accent);margin-right:8px;"></i>Category Distribution</h3>
+          <div class="chart-wrapper"><canvas id="pieChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3><i class="fas fa-chart-line" style="color:var(--success);margin-right:8px;"></i>Completion Trend</h3>
+          <div class="chart-wrapper"><canvas id="lineChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3><i class="fas fa-layer-group" style="color:var(--warning);margin-right:8px;"></i>Priority Breakdown</h3>
+          <div class="chart-wrapper"><canvas id="doughnutChart"></canvas></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<div id="toastContainer" class="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="script.js"></script>
+<script>
+  requireAuth();
+  initDarkMode();
+  initSidebar();
+  initTopbar('Analytics', 'Track your productivity trends');
+
+  const a     = getAnalytics();
+  const tasks = getTasks();
+
+  // Stats
+  document.getElementById('aTotal').textContent   = a.total;
+  document.getElementById('aDone').textContent    = a.done;
+  document.getElementById('aPending').textContent = a.total - a.done;
+  document.getElementById('aScore').textContent   = a.score + '%';
+  document.getElementById('scoreLabel').textContent = a.score + '%';
+  document.getElementById('scoreFill').style.width  = a.score + '%';
+
+  // Day labels
+  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const today = new Date().getDay();
+  const orderedDays = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = (today - i + 7) % 7;
+    orderedDays.push(days[d === 0 ? 6 : d - 1]);
+  }
+
+  const chartDefaults = {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { labels: { color: '#8e7aaa', font: { family: 'Poppins', size: 11 } } } }
+  };
+
+  // Bar Chart – Weekly
+  new Chart(document.getElementById('barChart'), {
+    type: 'bar',
+    data: {
+      labels: orderedDays,
+      datasets: [{
+        label: 'Completed',
+        data: a.weekly,
+        backgroundColor: ['rgba(179,157,219,0.8)','rgba(244,143,177,0.8)','rgba(129,199,132,0.8)','rgba(255,183,77,0.8)','rgba(100,181,246,0.8)','rgba(240,98,146,0.8)','rgba(149,117,205,0.8)'],
+        borderRadius: 8,
+      }]
+    },
+    options: { ...chartDefaults, plugins: { ...chartDefaults.plugins, legend: { display: false } },
+      scales: { y: { beginAtZero: true, ticks: { stepSize: 1, color: '#8e7aaa' }, grid: { color: 'rgba(142,122,170,0.1)' } }, x: { ticks: { color: '#8e7aaa' }, grid: { display: false } } }
+    }
+  });
+
+  // Pie Chart – Category
+  const cats = ['Work','Health','Personal','Fitness','Learning'];
+  const catColors = ['#90caf9','#a5d6a7','#f48fb1','#ffcc80','#ce93d8'];
+  const catCounts = cats.map(c => tasks.filter(t => t.category === c).length);
+  new Chart(document.getElementById('pieChart'), {
+    type: 'pie',
+    data: { labels: cats, datasets: [{ data: catCounts, backgroundColor: catColors, borderWidth: 2, borderColor: 'var(--card)' }] },
+    options: { ...chartDefaults }
+  });
+
+  // Line Chart – Completion trend (cumulative)
+  const cumulative = a.weekly.reduce((acc, v, i) => { acc.push((acc[i-1] || 0) + v); return acc; }, []);
+  new Chart(document.getElementById('lineChart'), {
+    type: 'line',
+    data: {
+      labels: orderedDays,
+      datasets: [{
+        label: 'Cumulative Completions',
+        data: cumulative,
+        borderColor: '#81c784', backgroundColor: 'rgba(129,199,132,0.15)',
+        borderWidth: 2.5, pointBackgroundColor: '#81c784', tension: 0.4, fill: true,
+      }]
+    },
+    options: { ...chartDefaults, scales: { y: { beginAtZero: true, ticks: { color: '#8e7aaa' }, grid: { color: 'rgba(142,122,170,0.1)' } }, x: { ticks: { color: '#8e7aaa' }, grid: { display: false } } } }
+  });
+
+  // Doughnut – Priority
+  const pris = ['High','Medium','Low'];
+  const priColors = ['#e57373','#ffb74d','#81c784'];
+  const priCounts = pris.map(p => tasks.filter(t => t.priority === p).length);
+  new Chart(document.getElementById('doughnutChart'), {
+    type: 'doughnut',
+    data: { labels: pris, datasets: [{ data: priCounts, backgroundColor: priColors, borderWidth: 2, borderColor: 'var(--card)' }] },
+    options: { ...chartDefaults, cutout: '65%' }
+  });
+</script>
+</body>
+</html>

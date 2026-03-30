@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – ShePlan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Dashboard-specific background ── */
+    .db-bg {
+      position: fixed; inset: 0; z-index: -1; overflow: hidden;
+      background: linear-gradient(145deg, #f0fdfa 0%, #ecfdf5 40%, #f0f9ff 100%);
+    }
+    [data-theme="dark"] .db-bg {
+      background: linear-gradient(145deg, #042f2e 0%, #022c22 40%, #0c1a2e 100%);
+    }
+    .db-bg-blob {
+      position: absolute; border-radius: 50%; filter: blur(90px); pointer-events: none;
+    }
+    .db-bg-blob-1 {
+      width: 700px; height: 700px; top: -200px; left: -100px;
+      background: radial-gradient(circle, rgba(13,148,136,0.14), transparent 65%);
+      animation: dbBlob 14s ease-in-out infinite;
+    }
+    .db-bg-blob-2 {
+      width: 500px; height: 500px; top: 30%; right: -100px;
+      background: radial-gradient(circle, rgba(6,182,212,0.10), transparent 65%);
+      animation: dbBlob 18s ease-in-out infinite reverse;
+    }
+    .db-bg-blob-3 {
+      width: 400px; height: 400px; bottom: -100px; left: 35%;
+      background: radial-gradient(circle, rgba(245,158,11,0.08), transparent 65%);
+      animation: dbBlob 22s ease-in-out infinite 4s;
+    }
+    /* Subtle grid pattern */
+    .db-bg-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(13,148,136,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(13,148,136,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    [data-theme="dark"] .db-bg-grid {
+      background-image:
+        linear-gradient(rgba(52,211,153,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(52,211,153,0.04) 1px, transparent 1px);
+    }
+    @keyframes dbBlob {
+      0%,100% { transform: translate(0,0) scale(1); }
+      33%      { transform: translate(40px,-30px) scale(1.05); }
+      66%      { transform: translate(-30px,40px) scale(0.96); }
+    }
+
+    /* ── Dashboard hero banner ── */
+    .db-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0891b2 60%, #0d9488 100%);
+      border-radius: 20px; padding: 32px 36px; margin-bottom: 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; position: relative; overflow: hidden;
+    }
+    .db-hero::before {
+      content: ''; position: absolute; top: -60px; right: -60px;
+      width: 260px; height: 260px; border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+    }
+    .db-hero::after {
+      content: ''; position: absolute; bottom: -40px; left: 30%;
+      width: 180px; height: 180px; border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+    .db-hero-text { position: relative; z-index: 1; }
+    .db-hero-text h2 { font-size: 1.5rem; font-weight: 800; color: #fff; margin-bottom: 6px; letter-spacing: -0.4px; }
+    .db-hero-text p { font-size: 0.88rem; color: rgba(255,255,255,0.8); line-height: 1.6; max-width: 400px; }
+    .db-hero-actions { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
+    .db-btn-white {
+      padding: 10px 20px; background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.35); color: #fff;
+      border-radius: 12px; font-family: inherit; font-size: 0.86rem; font-weight: 600;
+      cursor: pointer; transition: all 0.25s; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 7px;
+      backdrop-filter: blur(8px);
+    }
+    .db-btn-white:hover { background: rgba(255,255,255,0.3); transform: translateY(-1px); }
+    .db-btn-solid {
+      padding: 10px 20px; background: #fff; color: #0f766e;
+      border: none; border-radius: 12px; font-family: inherit;
+      font-size: 0.86rem; font-weight: 700; cursor: pointer; transition: all 0.25s;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 7px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    }
+    .db-btn-solid:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+    .db-hero-illustration {
+      position: relative; z-index: 1; display: flex; gap: 10px; flex-shrink: 0;
+    }
+    .db-hero-pill {
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 12px; padding: 10px 14px; color: #fff; font-size: 0.78rem;
+      font-weight: 600; display: flex; align-items: center; gap: 7px;
+      backdrop-filter: blur(8px); white-space: nowrap;
+    }
+    .db-hero-pill i { font-size: 1rem; }
+
+    /* ── Menu toggle ── */
+    .menu-toggle { display: none; background: none; border: none; font-size: 1.3rem; color: var(--text); cursor: pointer; }
+    .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 99; }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-overlay.show { display: block; }
+      .main-content { margin-left: 0; }
+      .menu-toggle { display: block; }
+      .page-content { padding: 16px; }
+      .topbar { padding: 12px 16px; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .db-hero { flex-direction: column; padding: 24px 20px; }
+      .db-hero-illustration { display: none; }
+    }
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Animated background -->
+<div class="db-bg">
+  <div class="db-bg-grid"></div>
+  <div class="db-bg-blob db-bg-blob-1"></div>
+  <div class="db-bg-blob db-bg-blob-2"></div>
+  <div class="db-bg-blob db-bg-blob-3"></div>
+</div>
+
+<div class="app-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-brand">
+        <div class="brand-icon"><i class="fas fa-spa"></i></div>
+        <div>
+          <h2>ShePlan</h2>
+          <p>Productivity &amp; Wellness</p>
+        </div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Main</span>
+      <a href="dashboard.html" class="nav-link active"><i class="fas fa-home"></i> Dashboard</a>
+      <a href="tasks.html"     class="nav-link"><i class="fas fa-tasks"></i> Tasks</a>
+      <a href="analytics.html" class="nav-link"><i class="fas fa-chart-bar"></i> Analytics</a>
+      <span class="nav-section-label">Wellness</span>
+      <a href="profile.html"   class="nav-link"><i class="fas fa-user-circle"></i> Profile</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="#" class="nav-link logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main -->
+  <div class="main-content">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+        <div class="topbar-left">
+          <h3 id="pageTitle">Dashboard</h3>
+          <p id="pageSubtitle">Your daily overview</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="welcome-text">Welcome, <span id="welcomeName"></span> 👋</span>
+        <button class="dark-toggle" id="darkToggle"><i class="fas fa-moon"></i> Dark</button>
+      </div>
+    </header>
+
+    <main class="page-content fade-in">
+
+      <!-- Hero Banner -->
+      <div class="db-hero">
+        <div class="db-hero-text">
+          <h2 id="dbGreeting">Good morning! Let's make today count ✨</h2>
+          <p>Build AI-powered solutions using ShePlan for task management, wellness tracking, and daily planning.</p>
+          <div class="db-hero-actions" style="margin-top:18px;">
+            <a href="tasks.html" class="db-btn-solid"><i class="fas fa-plus"></i> Add Task</a>
+            <a href="analytics.html" class="db-btn-white"><i class="fas fa-chart-bar"></i> Analytics</a>
+          </div>
+        </div>
+        <div class="db-hero-illustration">
+          <div class="db-hero-pill"><i class="fas fa-fire"></i> <span id="heroPct">0%</span> today</div>
+          <div class="db-hero-pill"><i class="fas fa-tasks"></i> <span id="heroTasks">0</span> tasks</div>
+        </div>
+      </div>
+
+      <!-- Daily Progress -->
+      <div class="card" style="margin-bottom:20px;">
+        <div class="progress-label">
+          <span><i class="fas fa-bolt" style="color:var(--accent);margin-right:6px;"></i>Daily Productivity Score</span>
+          <span id="progressPct" style="font-weight:700;color:var(--primary);">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon teal"><i class="fas fa-list-check"></i></div>
+          <div class="stat-info"><h4 id="statTotal">0</h4><p>Total Tasks</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+          <div class="stat-info"><h4 id="statDone">0</h4><p>Completed</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon cyan"><i class="fas fa-clock"></i></div>
+          <div class="stat-info"><h4 id="statPending">0</h4><p>Pending</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon amber"><i class="fas fa-trophy"></i></div>
+          <div class="stat-info"><h4 id="statScore">0%</h4><p>Productivity Score</p></div>
+        </div>
+      </div>
+
+      <!-- Chart + Side panel -->
+      <div class="dashboard-grid">
+        <div class="chart-card">
+          <h3><i class="fas fa-chart-line" style="color:var(--primary);"></i> Weekly Productivity</h3>
+          <div class="chart-wrapper"><canvas id="weeklyChart"></canvas></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <!-- Quote -->
+          <div class="quote-card">
+            <i class="fas fa-quote-left"></i>
+            <p id="quoteText"></p>
+            <span id="quoteAuthor"></span>
+          </div>
+          <!-- Today's Focus -->
+          <div class="card">
+            <div class="card-title"><i class="fas fa-bullseye"></i> Today's Focus</div>
+            <ul class="focus-list" id="focusList"></ul>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<div id="toastContainer" class="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="script.js"></script>
+<script>
+  requireAuth();
+  initDarkMode();
+  initSidebar();
+  initTopbar('Dashboard', 'Your daily overview');
+
+  // Greeting by time of day
+  const hour = new Date().getHours();
+  const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const user = getCurrentUser();
+  document.getElementById('dbGreeting').textContent = `${greet}, ${user?.name?.split(' ')[0] || 'there'}! Let's make today count ✨`;
+
+  // Stats
+  const a = getAnalytics();
+  document.getElementById('statTotal').textContent    = a.total;
+  document.getElementById('statDone').textContent     = a.done;
+  document.getElementById('statPending').textContent  = a.total - a.done;
+  document.getElementById('statScore').textContent    = a.score + '%';
+  document.getElementById('progressPct').textContent  = a.score + '%';
+  document.getElementById('progressFill').style.width = a.score + '%';
+  document.getElementById('heroPct').textContent      = a.score + '%';
+  document.getElementById('heroTasks').textContent    = a.total;
+
+  // Quote
+  const q = getDailyQuote();
+  document.getElementById('quoteText').textContent   = `"${q.text}"`;
+  document.getElementById('quoteAuthor').textContent = `— ${q.author}`;
+
+  // Today's Focus
+  const tasks = getTasks().filter(t => !t.completed);
+  const focusList = document.getElementById('focusList');
+  if (tasks.length === 0) {
+    focusList.innerHTML = '<li class="focus-item"><i class="fas fa-check"></i> All caught up! Add new tasks.</li>';
+  } else {
+    tasks.slice(0, 3).forEach(t => {
+      const li = document.createElement('li');
+      li.className = 'focus-item';
+      li.innerHTML = `<i class="fas fa-circle-dot"></i> ${t.title}`;
+      focusList.appendChild(li);
+    });
+  }
+
+  // Weekly Chart
+  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const today = new Date().getDay();
+  const orderedDays = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = (today - i + 7) % 7;
+    orderedDays.push(days[d === 0 ? 6 : d - 1]);
+  }
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const tickColor = isDark ? '#a7f3d0' : '#6b7280';
+
+  new Chart(document.getElementById('weeklyChart').getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: orderedDays,
+      datasets: [{
+        label: 'Tasks Completed',
+        data: a.weekly,
+        backgroundColor: [
+          'rgba(13,148,136,0.75)','rgba(6,182,212,0.75)','rgba(16,185,129,0.75)',
+          'rgba(245,158,11,0.75)','rgba(139,92,246,0.75)','rgba(236,72,153,0.75)','rgba(13,148,136,0.75)'
+        ],
+        borderRadius: 10, borderSkipped: false,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { beginAtZero: true, ticks: { stepSize: 1, color: tickColor }, grid: { color: 'rgba(13,148,136,0.07)' } },
+        x: { ticks: { color: tickColor }, grid: { display: false } }
+      }
+    }
+  });
+</script>
+</body>
+</html>

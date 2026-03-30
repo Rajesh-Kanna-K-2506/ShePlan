@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShePlan – Your Productivity Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body class="landing-body">
+
+  <!-- ── NAVBAR ── -->
+  <nav class="lp-nav" id="lpNav">
+    <div class="lp-nav-inner">
+      <a href="#" class="lp-logo">
+        <div class="lp-logo-icon"><i class="fas fa-spa"></i></div>
+        <span>ShePlan</span>
+      </a>
+      <ul class="lp-nav-links" id="lpNavLinks">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+      </ul>
+      <div class="lp-nav-actions">
+        <button class="lp-btn-ghost" onclick="openAuth('login')">Login</button>
+        <button class="lp-btn-cta" onclick="openAuth('signup')">Get Started <i class="fas fa-arrow-right"></i></button>
+      </div>
+      <button class="lp-hamburger" id="lpHamburger"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="lp-hero">
+    <!-- Blob backgrounds -->
+    <div class="lp-blob lp-blob-1"></div>
+    <div class="lp-blob lp-blob-2"></div>
+    <div class="lp-blob lp-blob-3"></div>
+    <!-- Floating shapes -->
+    <div class="lp-shape lp-shape-ring"></div>
+    <div class="lp-shape lp-shape-dot1"></div>
+    <div class="lp-shape lp-shape-dot2"></div>
+
+    <div class="lp-hero-content">
+      <div class="lp-badge"><span class="lp-badge-pill">✨ New</span> AI-powered planning for women</div>
+      <h1 class="lp-hero-title">
+        Plan Smarter,<br>
+        <span class="lp-gradient-text">Live Better.</span>
+      </h1>
+      <p class="lp-hero-sub">
+        ShePlan is your all-in-one productivity companion — manage tasks, track your cycle, log your mood, and build habits that stick.
+      </p>
+      <div class="lp-hero-btns">
+        <button class="lp-btn-cta lp-btn-lg" onclick="openAuth('signup')">
+          <i class="fas fa-rocket"></i> Start for Free
+        </button>
+        <button class="lp-btn-outline-lg" onclick="openAuth('login')">
+          <i class="fas fa-sign-in-alt"></i> Sign In
+        </button>
+      </div>
+      <div class="lp-hero-stats">
+        <div class="lp-stat"><strong>10k+</strong><span>Women using ShePlan</span></div>
+        <div class="lp-stat-divider"></div>
+        <div class="lp-stat"><strong>98%</strong><span>Productivity boost</span></div>
+        <div class="lp-stat-divider"></div>
+        <div class="lp-stat"><strong>4.9★</strong><span>User rating</span></div>
+      </div>
+    </div>
+
+    <!-- App mockup -->
+    <div class="lp-hero-mockup">
+      <div class="lp-mockup-window">
+        <div class="lp-mockup-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="lp-mockup-url">sheplan.app/dashboard</span>
+        </div>
+        <div class="lp-mockup-body">
+          <!-- Mini sidebar -->
+          <div class="lp-mock-sidebar">
+            <div class="lp-mock-logo"><i class="fas fa-spa"></i></div>
+            <div class="lp-mock-nav-item active"><i class="fas fa-home"></i></div>
+            <div class="lp-mock-nav-item"><i class="fas fa-tasks"></i></div>
+            <div class="lp-mock-nav-item"><i class="fas fa-chart-bar"></i></div>
+            <div class="lp-mock-nav-item"><i class="fas fa-heart"></i></div>
+            <div class="lp-mock-nav-item"><i class="fas fa-user"></i></div>
+          </div>
+          <!-- Mini dashboard -->
+          <div class="lp-mock-main">
+            <div class="lp-mock-greeting">
+              <div>
+                <div class="lp-mock-hi">Hi, Sarah! 👋</div>
+                <div class="lp-mock-sub">Tuesday, 3 tasks due today</div>
+              </div>
+              <div class="lp-mock-avatar">S</div>
+            </div>
+            <div class="lp-mock-cards">
+              <div class="lp-mock-card teal">
+                <div class="lp-mock-card-icon"><i class="fas fa-check-circle"></i></div>
+                <div><div class="lp-mock-card-num">12</div><div class="lp-mock-card-lbl">Done</div></div>
+              </div>
+              <div class="lp-mock-card cyan">
+                <div class="lp-mock-card-icon"><i class="fas fa-clock"></i></div>
+                <div><div class="lp-mock-card-num">5</div><div class="lp-mock-card-lbl">Pending</div></div>
+              </div>
+              <div class="lp-mock-card amber">
+                <div class="lp-mock-card-icon"><i class="fas fa-trophy"></i></div>
+                <div><div class="lp-mock-card-num">71%</div><div class="lp-mock-card-lbl">Score</div></div>
+              </div>
+            </div>
+            <div class="lp-mock-progress-row">
+              <span>Daily Progress</span><span>71%</span>
+            </div>
+            <div class="lp-mock-progress-bar"><div class="lp-mock-progress-fill" style="width:71%"></div></div>
+            <div class="lp-mock-tasks">
+              <div class="lp-mock-task done"><i class="fas fa-check-circle"></i> Morning workout</div>
+              <div class="lp-mock-task"><i class="fas fa-circle"></i> Review project plan</div>
+              <div class="lp-mock-task"><i class="fas fa-circle"></i> Self-care routine</div>
+            </div>
+            <!-- Mood row -->
+            <div class="lp-mock-mood-row">
+              <span>Today's mood:</span>
+              <span class="lp-mock-emoji active">😊</span>
+              <span class="lp-mock-emoji">😴</span>
+              <span class="lp-mock-emoji">💪</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Floating badges -->
+      <div class="lp-float-badge lp-float-1">
+        <i class="fas fa-check-circle"></i> Task completed!
+      </div>
+      <div class="lp-float-badge lp-float-2">
+        <i class="fas fa-heart"></i> Self-care reminder
+      </div>
+      <div class="lp-float-badge lp-float-3">
+        <i class="fas fa-brain"></i> AI suggestion ready
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FEATURES ── -->
+  <section class="lp-section" id="features">
+    <div class="lp-section-inner">
+      <div class="lp-section-label">Features</div>
+      <h2 class="lp-section-title">Everything you need to thrive</h2>
+      <p class="lp-section-sub">Built specifically for women who want to stay on top of their health, goals, and daily life.</p>
+      <div class="lp-features-grid">
+        <div class="lp-feature-card">
+          <div class="lp-feature-icon" style="background:rgba(13,148,136,0.12);color:#0d9488"><i class="fas fa-tasks"></i></div>
+          <h3>Smart Task Manager</h3>
+          <p>Organize tasks by category, priority, and due date. AI suggests what to tackle next.</p>
+        </div>
+        <div class="lp-feature-card">
+          <div class="lp-feature-icon" style="background:rgba(236,72,153,0.1);color:#db2777"><i class="fas fa-calendar-heart"></i></div>
+          <h3>Cycle Tracker</h3>
+          <p>Log your period, track phases, and get reminders tailored to your cycle.</p>
+        </div>
+        <div class="lp-feature-card">
+          <div class="lp-feature-icon" style="background:rgba(245,158,11,0.1);color:#d97706"><i class="fas fa-face-smile"></i></div>
+          <h3>Mood Journal</h3>
+          <p>Daily emoji check-ins to track how you feel and spot patterns over time.</p>
+        </div>
+        <div class="lp-feature-card">
+          <div class="lp-feature-icon" style="background:rgba(139,92,246,0.1);color:#7c3aed"><i class="fas fa-spa"></i></div>
+          <h3>Self-Care Reminders</h3>
+          <p>Gentle nudges for hydration, stretching, skincare, and mindfulness breaks.</p>
+        </div>
+        <div class="lp-feature-card">
+          <div class="lp-feature-icon" style="background:rgba(6,182,212,0.1);color:#0891b2"><i class="fas fa-chart-bar"></i></div>
+          <h3>Analytics Dashboard</h3>
+          <p>Visual charts showing your weekly productivity, category breakdown, and trends.</p>
+        </div>
+        <div class="lp-feature-card">
+          <div class="lp-feature-icon" style="background:rgba(16,185,129,0.1);color:#059669"><i class="fas fa-brain"></i></div>
+          <h3>AI Suggestions</h3>
+          <p>Smart task recommendations based on your habits, mood, and cycle phase.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ── -->
+  <section class="lp-section lp-section-alt" id="how">
+    <div class="lp-section-inner">
+      <div class="lp-section-label">How it works</div>
+      <h2 class="lp-section-title">Up and running in minutes</h2>
+      <div class="lp-steps">
+        <div class="lp-step">
+          <div class="lp-step-num">01</div>
+          <h3>Create your account</h3>
+          <p>Sign up in seconds — no credit card needed.</p>
+        </div>
+        <div class="lp-step-arrow"><i class="fas fa-arrow-right"></i></div>
+        <div class="lp-step">
+          <div class="lp-step-num">02</div>
+          <h3>Set up your profile</h3>
+          <p>Add your goals, cycle start date, and preferences.</p>
+        </div>
+        <div class="lp-step-arrow"><i class="fas fa-arrow-right"></i></div>
+        <div class="lp-step">
+          <div class="lp-step-num">03</div>
+          <h3>Start planning</h3>
+          <p>Add tasks, log your mood, and let AI guide your day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIALS ── -->
+  <section class="lp-section" id="testimonials">
+    <div class="lp-section-inner">
+      <div class="lp-section-label">Reviews</div>
+      <h2 class="lp-section-title">Loved by women everywhere</h2>
+      <div class="lp-testimonials">
+        <div class="lp-testimonial">
+          <div class="lp-t-stars">★★★★★</div>
+          <p>"ShePlan completely changed how I manage my week. The cycle tracker + task manager combo is genius."</p>
+          <div class="lp-t-author"><div class="lp-t-avatar" style="background:#0d9488">A</div><div><strong>Aisha M.</strong><span>Product Designer</span></div></div>
+        </div>
+        <div class="lp-testimonial">
+          <div class="lp-t-stars">★★★★★</div>
+          <p>"I love the mood tracker. It helped me realize I'm most productive mid-cycle — now I plan big tasks then!"</p>
+          <div class="lp-t-author"><div class="lp-t-avatar" style="background:#7c3aed">P</div><div><strong>Priya S.</strong><span>Software Engineer</span></div></div>
+        </div>
+        <div class="lp-testimonial">
+          <div class="lp-t-stars">★★★★★</div>
+          <p>"The self-care reminders are so thoughtful. Finally an app that treats wellness as part of productivity."</p>
+          <div class="lp-t-author"><div class="lp-t-avatar" style="background:#db2777">L</div><div><strong>Layla K.</strong><span>Entrepreneur</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA BANNER ── -->
+  <section class="lp-cta-banner">
+    <div class="lp-blob lp-blob-cta1"></div>
+    <div class="lp-blob lp-blob-cta2"></div>
+    <div class="lp-cta-content">
+      <h2>Ready to take control of your day?</h2>
+      <p>Join thousands of women already using ShePlan to live more intentionally.</p>
+      <button class="lp-btn-cta lp-btn-lg lp-btn-white" onclick="openAuth('signup')">
+        <i class="fas fa-rocket"></i> Get Started Free
+      </button>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="lp-footer">
+    <div class="lp-footer-inner">
+      <div class="lp-logo">
+        <div class="lp-logo-icon"><i class="fas fa-spa"></i></div>
+        <span>ShePlan</span>
+      </div>
+      <p>© 2025 ShePlan. Built with ❤️ for women.</p>
+    </div>
+  </footer>
+
+  <!-- ── AUTH MODAL ── -->
+  <div class="lp-modal-overlay" id="authModal">
+    <div class="lp-modal-card fade-in">
+      <button class="lp-modal-close" onclick="closeAuth()"><i class="fas fa-times"></i></button>
+      <div class="lp-modal-logo">
+        <div class="lp-logo-icon"><i class="fas fa-spa"></i></div>
+        <h2>ShePlan</h2>
+        <p>Your productivity companion</p>
+      </div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="modalTabLogin" onclick="switchTab('login')">Login</button>
+        <button class="auth-tab" id="modalTabSignup" onclick="switchTab('signup')">Sign Up</button>
+      </div>
+      <form class="auth-form active" id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="loginEmail"><i class="fas fa-envelope"></i> Email</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword"><i class="fas fa-lock"></i> Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn-primary"><i class="fas fa-sign-in-alt"></i> Login</button>
+      </form>
+      <form class="auth-form" id="signupForm" onsubmit="handleSignup(event)">
+        <div class="form-group">
+          <label for="signupName"><i class="fas fa-user"></i> Full Name</label>
+          <input type="text" id="signupName" placeholder="Your name" required />
+        </div>
+        <div class="form-group">
+          <label for="signupEmail"><i class="fas fa-envelope"></i> Email</label>
+          <input type="email" id="signupEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="signupPassword"><i class="fas fa-lock"></i> Password</label>
+          <input type="password" id="signupPassword" placeholder="Min 6 characters" required minlength="6" />
+        </div>
+        <button type="submit" class="btn-primary"><i class="fas fa-user-plus"></i> Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="script.js"></script>
+  <script>
+    if (getCurrentUser()) window.location.href = 'dashboard.html';
+    initDarkMode();
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      document.getElementById('lpNav').classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Hamburger
+    document.getElementById('lpHamburger').addEventListener('click', () => {
+      document.getElementById('lpNavLinks').classList.toggle('open');
+    });
+
+    // Modal
+    function openAuth(tab) {
+      document.getElementById('authModal').classList.add('show');
+      document.body.style.overflow = 'hidden';
+      switchTab(tab);
+    }
+    function closeAuth() {
+      document.getElementById('authModal').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('authModal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeAuth();
+    });
+
+    function switchTab(tab) {
+      document.querySelectorAll('.auth-tab').forEach((t, i) => {
+        t.classList.toggle('active', (i === 0 && tab === 'login') || (i === 1 && tab === 'signup'));
+      });
+      document.getElementById('loginForm').classList.toggle('active', tab === 'login');
+      document.getElementById('signupForm').classList.toggle('active', tab === 'signup');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const pass  = document.getElementById('loginPassword').value;
+      const user  = getUsers().find(u => u.email === email && u.password === pass);
+      if (!user) { showToast('Invalid email or password', 'error'); return; }
+      setCurrentUser(user);
+      showToast(`Welcome back, ${user.name}!`);
+      setTimeout(() => window.location.href = 'dashboard.html', 800);
+    }
+
+    function handleSignup(e) {
+      e.preventDefault();
+      const name  = document.getElementById('signupName').value.trim();
+      const email = document.getElementById('signupEmail').value.trim();
+      const pass  = document.getElementById('signupPassword').value;
+      const users = getUsers();
+      if (users.find(u => u.email === email)) { showToast('Email already registered', 'error'); return; }
+      const user = { name, email, password: pass, joinedAt: new Date().toISOString() };
+      users.push(user);
+      store.set('dlp_users', users);
+      setCurrentUser(user);
+      showToast(`Welcome to ShePlan, ${name}!`);
+      setTimeout(() => window.location.href = 'dashboard.html', 800);
+    }
+
+    // Animate elements on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.lp-feature-card, .lp-step, .lp-testimonial').forEach(el => {
+      el.classList.add('anim-item');
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
